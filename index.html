@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Илимий тактык, руханий бийиктик</title>
+    <meta name="claude:search"
+          content="Физиктердин иш-чарасынын башкы барагы. Окумуштуу Арапов Байыш Араповичтин жылдыгына арналган, төрт тур бар: тест, интеллектуалдык оюн, мозаика жана «Сандар сүйлөйт». Түнкү асман, атом орбиталары жана тоолор анимацияланган. Физика олимпиадасынын же илимий фестивалдын сайтына окшош.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;800&display=swap&subset=cyrillic,cyrillic-ext"
+          rel="stylesheet">
+    <style>
+        :root {
+            --night: #070c2b;
+            --deep: #121c5e;
+            --gold: #f2c14e;
+            --ice: #7fd8ff;
+            --snow: #f4f7ff;
+            --violet: #6a5cf0;
+            --serif: "Noto Serif", Georgia, "Times New Roman", serif;
+            --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth;
+            height: auto
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            background: var(--night);
+            color: var(--snow);
+            font-family: var(--sans);
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2.5vh 20px;
+            gap: 2.4vh;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 35%, #24307f 0%, var(--deep) 38%, var(--night) 80%)
+        }
+
+        #sky {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 980px
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-weight: 800;
+            font-size: clamp(1.6rem, min(6vw, 8.5vh), 4.6rem);
+            line-height: 1.1;
+            margin: 0 0 1.8vh;
+            letter-spacing: -.01em;
+            text-shadow: 0 0 40px rgba(127, 216, 255, .45), 0 2px 0 rgba(0, 0, 0, .3)
+        }
+
+        h1 span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px) rotateX(70deg);
+            animation: rise .9s cubic-bezier(.2, .9, .2, 1) forwards
+        }
+
+        h1 .gold {
+            color: var(--gold);
+            text-shadow: 0 0 36px rgba(242, 193, 78, .55)
+        }
+
+        @keyframes rise {
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .dedic {
+            display: inline-block;
+            max-width: 34em;
+            margin: 0 auto;
+            padding: 1.2vh 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(242, 193, 78, .55);
+            background: rgba(7, 12, 43, .55);
+            backdrop-filter: blur(6px);
+            font-size: clamp(.85rem, min(2.2vw, 2.4vh), 1.15rem);
+            line-height: 1.4;
+            opacity: 0;
+            animation: rise 1s 1.3s forwards
+        }
+
+        .dedic b {
+            color: var(--gold);
+            font-family: var(--serif)
+        }
+
+        .mount {
+            position: absolute;
+            left: -10%;
+            bottom: -1px;
+            width: 120%;
+            height: 30vh;
+            z-index: 1;
+            animation: drift 22s ease-in-out infinite alternate
+        }
+
+        .mount.back {
+            animation-duration: 30s;
+            animation-direction: alternate-reverse;
+            height: 38vh;
+            opacity: .9
+        }
+
+        @keyframes drift {
+            to {
+                transform: translateX(5%)
+            }
+        }
+
+        .grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns:repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 1180px
+        }
+
+        .tile {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 2px;
+            height: clamp(150px, 34vh, 300px);
+            padding: 16px 18px;
+            border-radius: 24px;
+            text-align: left;
+            color: var(--snow);
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid rgba(127, 216, 255, .25);
+            overflow: hidden;
+            background: linear-gradient(150deg, rgba(106, 92, 240, .4), rgba(18, 28, 94, .9));
+            transition: transform .35s, box-shadow .35s, border-color .35s
+        }
+
+        .tile:nth-child(2) {
+            border-radius: 24px 64px 24px 24px
+        }
+
+        .tile:nth-child(3) {
+            border-radius: 24px 24px 24px 64px
+        }
+
+        .tile:hover, .tile:focus-visible {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(242, 193, 78, .25), 0 0 0 1px var(--gold);
+            outline: none
+        }
+
+        .tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .14) 50%, transparent 60%);
+            transform: translateX(-120%);
+            transition: transform .8s
+        }
+
+        .tile:hover::after {
+            transform: translateX(120%)
+        }
+
+        .tur {
+            font-size: .9rem;
+            color: var(--gold);
+            font-weight: 600
+        }
+
+        .tile h3 {
+            font-family: var(--serif);
+            font-size: clamp(1.05rem, min(2vw, 3vh), 1.6rem);
+            line-height: 1.15;
+            margin: 2px 0 4px
+        }
+
+        .tile p {
+            margin: 0;
+            color: #cdd6f7;
+            font-size: .88rem;
+            line-height: 1.4
+        }
+
+        .ico {
+            flex: 1;
+            align-self: center;
+            display: grid;
+            place-items: center;
+            width: clamp(56px, 14vh, 120px);
+            min-height: 0
+        }
+
+        .ico svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .spin {
+            transform-origin: 50% 50%;
+            animation: spin 9s linear infinite
+        }
+
+        .spin.r {
+            animation-direction: reverse;
+            animation-duration: 6s
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .bolt {
+            animation: zap 1.8s ease-in-out infinite;
+            transform-origin: center
+        }
+
+        @keyframes zap {
+            0%, 100% {
+                filter: drop-shadow(0 0 4px #f2c14e);
+                transform: scale(1)
+            }
+            50% {
+                filter: drop-shadow(0 0 20px #f2c14e);
+                transform: scale(1.12) rotate(-4deg)
+            }
+        }
+
+        .mos {
+            display: grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap: 4px;
+            width: min(100%, 12vh);
+            aspect-ratio: 1
+        }
+
+        .mos i {
+            border-radius: 5px;
+            background: var(--ice);
+            animation: tile 3.6s ease-in-out infinite
+        }
+
+        .mos i:nth-child(3n) {
+            background: var(--gold)
+        }
+
+        .mos i:nth-child(3n+1) {
+            background: var(--violet)
+        }
+
+        .mos i:nth-child(1) {
+            animation-delay: 0s
+        }
+
+        .mos i:nth-child(2) {
+            animation-delay: .2s
+        }
+
+        .mos i:nth-child(3) {
+            animation-delay: .4s
+        }
+
+        .mos i:nth-child(4) {
+            animation-delay: .6s
+        }
+
+        .mos i:nth-child(5) {
+            animation-delay: .8s
+        }
+
+        .mos i:nth-child(6) {
+            animation-delay: 1s
+        }
+
+        .mos i:nth-child(7) {
+            animation-delay: 1.2s
+        }
+
+        .mos i:nth-child(8) {
+            animation-delay: 1.4s
+        }
+
+        .mos i:nth-child(9) {
+            animation-delay: 1.6s
+        }
+
+        @keyframes tile {
+            0%, 15% {
+                opacity: 0;
+                transform: scale(.2) rotate(40deg)
+            }
+            35%, 80% {
+                opacity: 1;
+                transform: none
+            }
+            100% {
+                opacity: 0;
+                transform: scale(.2)
+            }
+        }
+
+        .num {
+            font-family: var(--serif);
+            font-weight: 800;
+            font-size: clamp(1.1rem, 3.4vh, 2rem);
+            color: var(--ice);
+            text-shadow: 0 0 18px rgba(127, 216, 255, .7);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap
+        }
+
+        .ico:has(.num) {
+            width: auto
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+            translate: -50% 30px;
+            background: var(--gold);
+            color: #201600;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .35s;
+            z-index: 20;
+            max-width: 92vw;
+            text-align: center
+        }
+
+        .toast.on {
+            opacity: 1;
+            translate: -50% 0
+        }
+
+        .by{
+          position:absolute;
+          z-index:3;
+          bottom:calc(24px + env(safe-area-inset-bottom,0px));
+          left:0;
+          right:0;
+          text-align:center;
+          font-size:20px;
+          line-height:1;
+          color:rgba(244,247,255,.7);
+          letter-spacing:.04em
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        @media (max-width: 820px) {
+            .grid {
+                grid-template-columns:repeat(2, 1fr);
+                gap: 12px
+            }
+
+            .tile {
+                height: clamp(120px, 24vh, 200px);
+                padding: 12px 14px
+            }
+
+            .tile p {
+                display: none
+            }
+        }
+
+        @media (max-height: 620px) {
+            .tile p {
+                display: none
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition: none !important
+            }
+
+            h1 span, .dedic {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <svg class="mount back" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V190L110 120 200 180 340 60 470 170 600 90 740 200 880 70 1020 170 1120 110 1200 160V300Z"
+              fill="#17246e"/>
+        <path d="M340 60l-38 44 28-8 20 18 22-16 26 10zM880 70l-36 42 26-8 18 16 24-14 22 8z" fill="#dfe8ff"
+              opacity=".85"/>
+    </svg>
+    <svg class="mount" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V220L160 130 260 200 420 90 560 210 700 120 860 220 1000 140 1200 230V300Z" fill="#0a1245"/>
+        <path d="M420 90l-34 40 24-6 16 14 20-14 24 6zM1000 140l-30 34 22-4 14 12 18-12 20 6z" fill="#f4f7ff"
+              opacity=".9"/>
+    </svg>
+    <div class="hero-inner">
+        <h1 id="title" aria-label="Илимий тактык, руханий бийиктик"></h1>
+        <p class="dedic">Физик-окумуштуу <b>Арапов Байыш Арапович</b> жана <br><b>Чынгыз Айтматовдун </b>туулган кунуно карата</p>
+    </div>
+    <div class="grid">
+        <a style="text-decoration: none" class="tile" href="first_tur.html" data-name="Тест">
+            <div class="ico">
+                <svg viewBox="0 0 120 120">
+                    <g class="spin">
+                        <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#7fd8ff" stroke-width="2"/>
+                        <circle cx="112" cy="60" r="6" fill="#f2c14e"/>
+                    </g>
+                    <g class="spin r">
+                        <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#6a5cf0" stroke-width="2"
+                                 transform="rotate(60 60 60)"/>
+                    </g>
+                    <text x="60" y="76" text-anchor="middle" font-size="46" font-family="serif" font-weight="800"
+                          fill="#f4f7ff">?
+                    </text>
+                </svg>
+            </div>
+            <span class="tur">1-тур</span>
+            <h3>Тесттик суроолор</h3>
+            <p>Физика боюнча тез жана так жооп берүү.</p>
+        </a>
+        <a style="text-decoration: none" class="tile" href="second_tur.html" data-name="Тест">
+            <div class="ico">
+                <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#6a5cf0" stroke-width="2" stroke-dasharray="4 8"
+                            class="spin" style="transform-origin:60px 60px"/>
+                    <path class="bolt" d="M68 12 30 68h26l-8 40 42-58H62z" fill="#f2c14e"/>
+                </svg>
+            </div>
+            <span class="tur">2-тур</span>
+            <h3>Интеллектуалдык оюн</h3>
+            <p>Команда менен ой жүгүртүү жана ыкчам чечим.</p>
+        </a>
+        <a style="text-decoration: none" class="tile" href="tree_tur.html" data-name="Тест">
+            <div class="ico">
+                <div class="mos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="tur">3-тур</span>
+            <h3>Мозаика</h3>
+            <p>Бөлүктөрдү бириктирип, бүтүн сүрөттү чогултабыз.</p>
+        </a>
+        <button class="tile" data-name="Сандар сүйлөйт">
+            <div class="ico"><span class="num" id="pi">3,14159</span></div>
+            <span class="tur">4-тур</span>
+            <h3>Сандар сүйлөйт</h3>
+            <p>Ар бир сандын артында илим жана ачылыш жатат.</p>
+        </button>
+    </div>
+    <div class="by">by Begislan</div>
+</header>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+    // Title letters rise one by one
+    (function () {
+        var t = document.getElementById('title'), words = ['Илимий', 'тактык,', 'руханий', 'бийиктик'], d = 0;
+        words.forEach(function (w, wi) {
+            var wrap = document.createElement('span');
+            wrap.style.display = 'inline-block';
+            wrap.style.whiteSpace = 'nowrap';
+            wrap.style.opacity = 1;
+            wrap.style.transform = 'none';
+            wrap.style.animation = 'none';
+            wrap.setAttribute('aria-hidden', 'true');
+            w.split('').forEach(function (ch) {
+                var s = document.createElement('span');
+                s.textContent = ch;
+                s.style.animationDelay = (d++ * 0.05) + 's';
+                if (wi >= 2) s.className = 'gold';
+                wrap.appendChild(s)
+            });
+            t.appendChild(wrap);
+            t.appendChild(document.createTextNode(' '));
+        });
+    })();
+    // Atom + stars
+    (function () {
+        var c = document.getElementById('sky'), x = c.getContext('2d'), W, H, stars = [],
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function size() {
+            var r = c.getBoundingClientRect();
+            W = r.width;
+            H = r.height;
+            c.width = W * dpr;
+            c.height = H * dpr;
+            x.setTransform(dpr, 0, 0, dpr, 0, 0);
+            stars = [];
+            for (var i = 0; i < 140; i++) stars.push({
+                x: Math.random() * W,
+                y: Math.random() * H * .8,
+                r: Math.random() * 1.4 + .3,
+                p: Math.random() * 6.28,
+                s: Math.random() * 2 + .5
+            })
+        }
+
+        size();
+        addEventListener('resize', size);
+        var orbs = [{a: 0, s: .6, n: 2}, {a: Math.PI / 3, s: -.45, n: 3}, {a: -Math.PI / 3, s: .35, n: 2}];
+        var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+        function frame(t) {
+            t = t / 1000;
+            x.clearRect(0, 0, W, H);
+            stars.forEach(function (s) {
+                x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * s.s + s.p));
+                x.fillStyle = '#fff';
+                x.beginPath();
+                x.arc(s.x, s.y, s.r, 0, 6.283);
+                x.fill()
+            });
+            x.globalAlpha = 1;
+            var cx = W / 2, cy = H * .44, R = Math.min(W * .48, H * .46);
+            var g = x.createRadialGradient(cx, cy, 0, cx, cy, R * .35);
+            g.addColorStop(0, 'rgba(242,193,78,.9)');
+            g.addColorStop(.3, 'rgba(242,193,78,.25)');
+            g.addColorStop(1, 'rgba(242,193,78,0)');
+            x.fillStyle = g;
+            x.beginPath();
+            x.arc(cx, cy, R * .35, 0, 6.283);
+            x.fill();
+            orbs.forEach(function (o, i) {
+                x.save();
+                x.translate(cx, cy);
+                x.rotate(o.a + t * .05 * (i + 1));
+                x.strokeStyle = 'rgba(127,216,255,.35)';
+                x.lineWidth = 1.5;
+                x.beginPath();
+                x.ellipse(0, 0, R, R * .36, 0, 0, 6.283);
+                x.stroke();
+                for (var k = 0; k < o.n; k++) {
+                    var th = t * o.s * 1.4 + k * 6.283 / o.n, ex = Math.cos(th) * R, ey = Math.sin(th) * R * .36;
+                    var eg = x.createRadialGradient(ex, ey, 0, ex, ey, 16);
+                    eg.addColorStop(0, 'rgba(255,255,255,1)');
+                    eg.addColorStop(.35, 'rgba(127,216,255,.8)');
+                    eg.addColorStop(1, 'rgba(127,216,255,0)');
+                    x.fillStyle = eg;
+                    x.beginPath();
+                    x.arc(ex, ey, 16, 0, 6.283);
+                    x.fill()
+                }
+                x.restore()
+            });
+            if (!still) requestAnimationFrame(frame)
+        }
+
+        requestAnimationFrame(frame);
+    })();
+    // Rolling digits
+    (function () {
+        var el = document.getElementById('pi');
+        if (!el) return;
+        setInterval(function () {
+            var s = '3,';
+            for (var i = 0; i < 5; i++) s += Math.floor(Math.random() * 10);
+            el.textContent = s
+        }, 160);
+    })();
+    // Tile clicks
+    // (function () {
+    //     var toast = document.getElementById('toast'), tm;
+    //     document.querySelectorAll('.tile').forEach(function (b) {
+    //         b.addEventListener('click', function () {
+    //             toast.textContent = '«' + b.dataset.name + '» бөлүмү жакында ачылат';
+    //             toast.classList.add('on');
+    //             clearTimeout(tm);
+    //             tm = setTimeout(function () {
+    //                 toast.classList.remove('on')
+    //             }, 2600)
+    //         });
+    //     });
+    // })();
+</script>
+</body>
+</html>

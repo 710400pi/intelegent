@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>3-тур · Мозайка оюну</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+    <style>
+        :root{
+            --night:#12072b; --deep:#2a125e; --gold:#f2c14e; --ice:#f472b6; --snow:#fdf4ff; --accent:#c026d3; --ok:#34d399;
+            --serif:"Noto Serif",Georgia,"Times New Roman",serif; --sans:"Noto Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+            box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+        }
+        *,*::before,*::after{box-sizing:inherit}
+        html,body{height:100%;overflow:hidden}
+        body{margin:0;background:var(--night);color:var(--snow);font-family:var(--sans);line-height:1.4}
+        .page{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;padding:1.5vh 16px 4vh;overflow:hidden;
+            background:radial-gradient(ellipse at 50% 35%,#581c87 0%,var(--deep) 40%,var(--night) 85%)}
+        #sky{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+        .mount{position:absolute;left:-10%;bottom:-1px;width:120%;height:22vh;z-index:1;animation:drift 22s ease-in-out infinite alternate}
+        .mount.back{animation-duration:30s;animation-direction:alternate-reverse;height:28vh;opacity:.85}
+        @keyframes drift{to{transform:translateX(5%)}}
+
+        .top{position:relative;z-index:2;text-align:center;max-width:900px}
+        .top .tur{color:var(--gold);font-weight:600;font-size:.95rem}
+        .top h1{font-family:var(--serif);font-weight:800;font-size:clamp(1.2rem,min(3.2vw,4vh),2.1rem);margin:2px 0 0;text-shadow:0 0 28px rgba(244,114,182,.5)}
+
+        /* Мозайка карточкасы */
+        .card{position:relative;z-index:2;width:100%;max-width:840px;padding:clamp(12px,2vh,22px);border-radius:24px;
+            border:1px solid rgba(244,114,182,.35);background:linear-gradient(150deg,rgba(192,38,211,.25),rgba(42,18,94,.92));box-shadow:0 20px 70px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;gap:14px}
+
+        /* 15 бөлүктөн турган тор (5x3) */
+        .board{position:relative;width:100%;max-width:780px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:2px solid rgba(242,193,78,.45);background:#090318;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+        .board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+        .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:2px;background:rgba(18,7,43,.35)}
+        .tile-num{display:flex;align-items:center;justify-content:center;border:0;background:linear-gradient(145deg,#4c1d95,#2e1065);color:var(--gold);
+            font-family:var(--serif);font-weight:800;font-size:clamp(1.4rem,4vw,2.6rem);cursor:pointer;
+            box-shadow:inset 0 0 0 1px rgba(244,114,182,.3);transition:opacity .45s ease,transform .45s ease,background .2s}
+        .tile-num:hover:not(.open){background:linear-gradient(145deg,#6d28d9,#4c1d95);color:#fff}
+        .tile-num.open{opacity:0;transform:scale(.85) rotateY(90deg);pointer-events:none}
+
+        /* Сүрөттүн аты чыгуучу жер */
+        .answer-box{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center}
+        .answer-text{font-family:var(--serif);font-weight:800;font-size:clamp(1.1rem,2.8vw,1.65rem);color:var(--ok);text-shadow:0 0 20px rgba(52,211,153,.4);display:none}
+        .answer-text.show{display:block;animation:pop .4s cubic-bezier(.2,.9,.2,1)}
+        @keyframes pop{from{opacity:0;transform:scale(.9)}}
+
+        /* Башкаруу баскычтары */
+        .controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+        .btn{font:inherit;font-weight:600;font-size:.95rem;padding:10px 20px;border-radius:999px;border:0;background:var(--gold);color:#241400;cursor:pointer;transition:transform .2s,box-shadow .2s}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(242,193,78,.4)}
+        .btn.alt{background:rgba(244,114,182,.15);color:var(--snow);border:1px solid var(--ice)}
+        .btn.alt:hover{background:rgba(244,114,182,.3);box-shadow:0 6px 20px rgba(244,114,182,.3)}
+        .btn.sm{padding:8px 14px;font-size:.88rem}
+        .btn.active-img{background:var(--ice);color:#1f0721;border-color:var(--ice)}
+
+        .img-picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+        .by{position:relative;z-index:2;font-size:16px;color:rgba(253,244,255,.65);letter-spacing:.04em}
+        @media(max-width:600px){
+            .board{aspect-ratio:4/3}
+            .btn{padding:8px 14px;font-size:.85rem}
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <svg class="mount back" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V190L110 120 200 180 340 60 470 170 600 90 740 200 880 70 1020 170 1120 110 1200 160V300Z" fill="#3b0764"/>
+    </svg>
+    <svg class="mount" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V220L160 130 260 200 420 90 560 210 700 120 860 220 1000 140 1200 230V300Z" fill="#1e0a3c"/>
+    </svg>
+
+    <div class="top">
+        <div class="tur">3-тур · Мозайка оюну</div>
+        <h1>Жашырылган сүрөттү тап!</h1>
+    </div>
+
+    <section class="card">
+        <!-- 5 сүрөттү тандоо баскычтары -->
+        <div class="img-picker" id="picker"></div>
+
+        <!-- Мозайка тактасы -->
+        <div class="board">
+            <img id="photo" src="" alt="Жашырылган сүрөт">
+            <div class="grid" id="grid"></div>
+        </div>
+
+        <!-- Сүрөттүн аты -->
+        <div class="answer-box">
+            <div class="answer-text" id="answerText"></div>
+        </div>
+
+        <!-- Башкаруу -->
+        <div class="controls">
+            <button class="btn alt" id="btnReveal">Баарын ачуу / Атын көрсөтүү</button>
+            <button class="btn alt" id="btnReset">Кайра жабуу</button>
+            <button class="btn" id="btnNext">Кийинки сүрөт →</button>
+        </div>
+    </section>
+
+    <div class="by">by Begislan</div>
+</div>
+
+<script>
+    // УШУЛ ЖЕРГЕ ӨЗҮҢҮЗДҮН 5 СҮРӨТҮҢҮЗДҮН АТЫН ЖАНА ФАЙЛ ЖОЛУН (src) ЖАЗАСЫЗ
+    var IMAGES = [
+        { name: "1. Альберт Эйнштейн — физик окумуштуу", src: "img/img.png" },
+        { name: "2. Исаак Ньютон — физик окумуштуу", src: "img/img_1.png" },
+        { name: "3. Андре-Мари Ампера - физик окумуштуу", src: "img/img_2.png" },
+        { name: "4. Чыңгыз Айтматов — улуу жазуучу", src: "img/img_3.png" },
+        { name: "5. Алыкул Осмонов — улуу акын", src: "img/img_4.png" }
+    ];
+
+
+    var current = 0;
+    var grid = document.getElementById('grid');
+    var photo = document.getElementById('photo');
+    var answerText = document.getElementById('answerText');
+    var picker = document.getElementById('picker');
+
+    function initPicker(){
+        picker.innerHTML = '';
+        IMAGES.forEach(function(item, idx){
+            var b = document.createElement('button');
+            b.className = 'btn alt sm' + (idx === current ? ' active-img' : '');
+            b.textContent = (idx + 1) + '-сүрөт';
+            b.onclick = function(){ loadImage(idx); };
+            picker.appendChild(b);
+        });
+    }
+
+    function loadImage(idx){
+        current = idx;
+        photo.src = IMAGES[idx].src;
+        answerText.textContent = IMAGES[idx].name;
+        answerText.classList.remove('show');
+        initPicker();
+        buildGrid();
+    }
+
+    function buildGrid(){
+        grid.innerHTML = '';
+        for(var n = 1; n <= 15; n++){
+            var tile = document.createElement('button');
+            tile.className = 'tile-num';
+            tile.textContent = n;
+            tile.onclick = function(){
+                this.classList.add('open');
+                checkAllOpen();
+            };
+            grid.appendChild(tile);
+        }
+    }
+
+    function checkAllOpen(){
+        var closed = grid.querySelectorAll('.tile-num:not(.open)').length;
+        if(closed === 0){
+            answerText.classList.add('show');
+        }
+    }
+
+    document.getElementById('btnReveal').onclick = function(){
+        grid.querySelectorAll('.tile-num').forEach(function(t){ t.classList.add('open'); });
+        answerText.classList.add('show');
+    };
+
+    document.getElementById('btnReset').onclick = function(){
+        answerText.classList.remove('show');
+        buildGrid();
+    };
+
+    document.getElementById('btnNext').onclick = function(){
+        var next = (current + 1) % IMAGES.length;
+        loadImage(next);
+    };
+
+    // Баштапкы абал
+    loadImage(0);
+
+    // Фондогу жылдыздар анимациясы
+    (function(){
+        var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,stars=[],dpr=Math.min(window.devicePixelRatio||1,2);
+        function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+            stars=[];for(var k=0;k<110;k++)stars.push({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.4+.3,p:Math.random()*6.28,s:Math.random()*2+.5})}
+        size();addEventListener('resize',size);
+        var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+        function frame(t){
+            t=t/1000;x.clearRect(0,0,W,H);
+            stars.forEach(function(s){x.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()});
+            if(!still)requestAnimationFrame(frame)}
+        requestAnimationFrame(frame);
+    })();
+</script>
+</body>
+</html>
