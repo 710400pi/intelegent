@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>2-тур · Тесттик суроолор</title>
-    <meta name="claude:search" content="Физиктердин иш-чарасынын 2-тур барагы: Чыңгыз Айтматовдун чыгармаларындагы физикалык кубулуштар боюнча жети суроолуу тест.">
+    <meta name="claude:search" content="Физиктердин иш-чарасынын 2-тур барагы: Чыңгыз Айтматовдун чыгармаларындагы физикалык кубулуштар боюнча жети суроолуу барак. Мурунку жана кийинки суроо баскычтары менен башкарылат.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
     <style>
         :root{
-            --night:#051e22; --deep:#0a3b42; --gold:#f2a65a; --ice:#5eead4; --snow:#f0fdfa; --violet:#0d9488; --ok:#34d399; --bad:#fb7185;
+            --night:#051e22; --deep:#0a3b42; --gold:#f2a65a; --ice:#5eead4; --snow:#f0fdfa; --violet:#0d9488;
             --serif:"Noto Serif",Georgia,"Times New Roman",serif; --sans:"Noto Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
             box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
         }
@@ -29,8 +29,6 @@
         .dots{display:flex;justify-content:center;gap:8px}
         .dots i{width:clamp(22px,5vw,44px);height:6px;border-radius:6px;background:rgba(94,234,212,.25);transition:background .4s,box-shadow .4s}
         .dots i.cur{background:var(--ice);box-shadow:0 0 12px var(--ice)}
-        .dots i.ok{background:var(--ok)}
-        .dots i.bad{background:var(--bad)}
         .card{position:relative;z-index:2;width:100%;max-width:860px;padding:clamp(14px,3vh,30px) clamp(14px,3vw,32px);border-radius:28px 72px 28px 28px;
             border:1px solid rgba(94,234,212,.3);background:linear-gradient(150deg,rgba(13,148,136,.35),rgba(10,59,66,.92));box-shadow:0 20px 70px rgba(0,0,0,.4)}
         .card.in{animation:pop .5s cubic-bezier(.2,.9,.2,1)}
@@ -38,27 +36,16 @@
         .q{font-family:var(--serif);font-weight:600;font-size:clamp(1.05rem,min(2.8vw,3.4vh),1.65rem);line-height:1.3;margin:0 0 2vh}
         .opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.6vh,14px)}
         .opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:clamp(44px,9vh,76px);padding:8px 14px;border-radius:16px;border:1px solid rgba(94,234,212,.3);
-            background:rgba(5,30,34,.45);color:var(--snow);font:inherit;font-size:clamp(.88rem,min(2.2vw,2.5vh),1.05rem);cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+            background:rgba(5,30,34,.45);color:var(--snow);font:inherit;font-size:clamp(.88rem,min(2.2vw,2.5vh),1.05rem);cursor:default}
         .opt b{flex:none;display:grid;place-items:center;width:clamp(28px,4.4vh,38px);height:clamp(28px,4.4vh,38px);border-radius:50%;background:rgba(242,166,90,.18);color:var(--gold);font-family:var(--serif)}
-        .opt:hover:not(:disabled),.opt:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 30px rgba(242,166,90,.2)}
-        .opt:disabled{cursor:default}
-        .opt.ok{border-color:var(--ok);background:rgba(52,211,153,.18);box-shadow:0 0 24px rgba(52,211,153,.35)}
-        .opt.ok b{background:var(--ok);color:#022c22}
-        .opt.bad{border-color:var(--bad);background:rgba(251,113,133,.16);animation:shake .4s}
-        .opt.bad b{background:var(--bad);color:#4c0519}
-        @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
         .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2vh;min-height:44px}
-        .msg{font-weight:600}
-        .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-        .btn{font:inherit;font-weight:600;padding:11px 24px;border-radius:999px;border:0;background:var(--gold);color:#271500;cursor:pointer;transition:transform .25s,box-shadow .25s}
-        .btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(242,166,90,.4)}
-        .btn[hidden]{display:none}
-        .res{text-align:center}
-        .score{font-family:var(--serif);font-weight:800;font-size:clamp(3rem,min(14vw,18vh),7rem);line-height:1;color:var(--gold);text-shadow:0 0 40px rgba(242,166,90,.55)}
-        .res p{margin:1.4vh 0 2.4vh;font-size:clamp(1rem,2.6vh,1.3rem)}
-        .res .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+        .counter{font-weight:600;color:rgba(240,253,250,.8);font-size:.95rem}
+        .nav-btns{display:flex;gap:10px;flex-wrap:wrap}
+        .btn{font:inherit;font-weight:600;padding:11px 22px;border-radius:999px;border:0;background:var(--gold);color:#271500;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+        .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(242,166,90,.4)}
         .btn.alt{background:transparent;color:var(--snow);border:1px solid var(--ice)}
-        a.btn{text-decoration:none;display:inline-block}
+        .btn.alt:hover:not(:disabled){background:rgba(94,234,212,.14);box-shadow:0 6px 20px rgba(94,234,212,.2)}
+        .btn:disabled{opacity:.38;cursor:not-allowed}
         .by{position:absolute;z-index:3;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:20px;line-height:1;color:rgba(240,253,250,.7);letter-spacing:.04em}
         :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
         @media(max-width:640px){.opts{grid-template-columns:1fr}.card{border-radius:24px 48px 24px 24px}}
@@ -87,36 +74,44 @@
 <script>
     var L=['А','Б','В','Г'];
     var Q=[
-        {q:'«Ак кеме» чыгармасында бала Ысык-Көлдү жана тоолорду карап, жаратылышка суктанат. Жарыктын чагылуу кубулушун кайсы учурда байкоого болот?',o:['Көлдүн бетинен тоолордун сүрөтү көрүнгөндө','Суунун кайнаганда','Шамал соккондо','Кар эригенде'],a:0},
-        {q:'«Биринчи мугалим» чыгармасында Дүйшөн мектепке от жагып, бөлмөнү жылытат. Жылуулук оттон бөлмөгө негизинен кандай жолдор менен берилет?',o:['Электрлешүү жана магнит талаасы','Жылуулук өткөрүмдүүлүк, конвекция жана нурлануу','Үн жана жарык аркылуу','Буулануу аркылуу гана'],a:1},
-        {q:'«Жамийла» чыгармасында Даниярдын ырдаган үнү талаага жаңырып угулат. Үн кандай толкун болуп эсептелет?',o:['Электромагниттик толкун','Жарык толкуну','Механикалык толкун','Радиоактивдүү нур'],a:2},
-        {q:'«Саманчынын жолу» чыгармасында Толгонай талаада эмгектенет. Комбайн же трактор кыймылдаганда кайсы физикалык чоңдук анын ылдамдыгын мүнөздөйт?',o:['Масса','Убакыт','Күч','Ылдамдык'],a:3},
-        {q:'«Ак кеме» чыгармасында бала бинокль менен алыстагы нерселерди караса, кайсы оптикалык кубулуш колдонулат?',o:['Жарыктын сынуусу','Үндүн жаңырышы','Электр тогунун өтүшү','Магниттик тартылуу'],a:0},
-        {q:'«Саманчынын жолу» чыгармасында трактор жер айдайт. Трактордун кыймылдаткычы күйүүчү майдын энергиясын негизинен кайсы энергияга айландырат?',o:['Механикалык энергияга','Жарык энергиясына гана','Үн энергиясына гана','Магниттик энергияга гана'],a:0},
-        {q:'«Кылым карытар бир күн» чыгармасында түнкү асман жана жылдыздар жөнүндө сөз болот. Жылдыздар бизге жарыкты кандай жол менен жеткирет?',o:['Үн толкундары аркылуу','Электромагниттик толкундар аркылуу','Суу толкундары аркылуу','Механикалык термелүүлөр аркылуу'],a:1}
+        {q:'«Ак кеме» чыгармасында бала Ысык-Көлдү жана тоолорду карап, жаратылышка суктанат. Жарыктын чагылуу кубулушун кайсы учурда байкоого болот?',o:['Көлдүн бетинен тоолордун сүрөтү көрүнгөндө','Суунун кайнаганда','Шамал соккондо','Кар эригенде']},
+        {q:'«Биринчи мугалим» чыгармасында Дүйшөн мектепке от жагып, бөлмөнү жылытат. Жылуулук оттон бөлмөгө негизинен кандай жолдор менен берилет?',o:['Электрлешүү жана магнит талаасы','Жылуулук өткөрүмдүүлүк, конвекция жана нурлануу','Үн жана жарык аркылуу','Буулануу аркылуу гана']},
+        {q:'«Жамийла» чыгармасында Даниярдын ырдаган үнү талаага жаңырып угулат. Үн кандай толкун болуп эсептелет?',o:['Электромагниттик толкун','Жарык толкуну','Механикалык толкун','Радиоактивдүү нур']},
+        {q:'«Саманчынын жолу» чыгармасында Толгонай талаада эмгектенет. Комбайн же трактор кыймылдаганда кайсы физикалык чоңдук анын ылдамдыгын мүнөздөйт?',o:['Масса','Убакыт','Күч','Ылдамдык']},
+        {q:'«Ак кеме» чыгармасында бала бинокль менен алыстагы нерселерди караса, кайсы оптикалык кубулуш колдонулат?',o:['Жарыктын сынуусу','Үндүн жаңырышы','Электр тогунун өтүшү','Магниттик тартылуу']},
+        {q:'«Саманчынын жолу» чыгармасында трактор жер айдайт. Трактордун кыймылдаткычы күйүүчү майдын энергиясын негизинен кайсы энергияга айландырат?',o:['Механикалык энергияга','Жарык энергиясына гана','Үн энергиясына гана','Магниттик энергияга гана']},
+        {q:'«Кылым карытар бир күн» чыгармасында түнкү асман жана жылдыздар жөнүндө сөз болот. Жылдыздар бизге жарыкты кандай жол менен жеткирет?',o:['Үн толкундары аркылуу','Электромагниттик толкундар аркылуу','Суу толкундары аркылуу','Механикалык термелүүлөр аркылуу']}
     ];
-    var i=0,score=0,res=[],card=document.getElementById('card'),dots=document.getElementById('dots');
-    function drawDots(){dots.innerHTML='';Q.forEach(function(_,k){var d=document.createElement('i');d.className=k===i&&res[k]===undefined?'cur':(res[k]===1?'ok':res[k]===0?'bad':'');dots.appendChild(d)})}
+    var i=0,card=document.getElementById('card'),dots=document.getElementById('dots');
+    function drawDots(){
+        dots.innerHTML='';
+        Q.forEach(function(_,k){
+            var d=document.createElement('i');
+            d.className=k===i?'cur':'';
+            dots.appendChild(d);
+        });
+    }
     function show(){
-        drawDots();card.className='card';void card.offsetWidth;card.className='card in';
-        var q=Q[i];card.innerHTML='<h2 class="q"></h2><div class="opts"></div><div class="foot"><span class="msg"></span><button class="btn" hidden></button></div>';
-        card.querySelector('.q').textContent=(i+1)+'. '+q.q;
-        var box=card.querySelector('.opts');
-        q.o.forEach(function(t,k){var b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+L[k]+'</b><span></span>';b.lastChild.textContent=t;b.onclick=function(){pick(k)};box.appendChild(b)});
-    }
-    function pick(k){
-        var q=Q[i],ok=k===q.a,bs=card.querySelectorAll('.opt'),m=card.querySelector('.msg'),n=card.querySelector('.btn');
-        bs.forEach(function(b){b.disabled=true});
-        bs[q.a].classList.add('ok');if(!ok)bs[k].classList.add('bad');
-        res[i]=ok?1:0;if(ok)score++;drawDots();
-        m.className='msg '+(ok?'ok':'bad');m.textContent=ok?'Туура!':'Туура жооп: '+L[q.a];
-        n.hidden=false;n.textContent=i===Q.length-1?'Жыйынтыкты көрүү':'Кийинки суроо';n.onclick=function(){i++;i<Q.length?show():finish()};n.focus();
-    }
-    function finish(){
-        drawDots();var t=score===Q.length?'Мыкты! Чыгармалардагы физикалык кубулуштарды абдан жакшы билесиз.':score>=5?'Жакшы натыйжа! Бир аз гана жетпей калды.':'Дагы бир жолу аракет кылып көрүңүз.';
+        drawDots();
         card.className='card';void card.offsetWidth;card.className='card in';
-        card.innerHTML='<div class="res"><div class="score">'+score+' / '+Q.length+'</div><p>'+t+'</p><div class="row"><button class="btn" id="again">Кайра баштоо</button></div></div>';
-        document.getElementById('again').onclick=function(){i=0;score=0;res=[];show()};
+        var q=Q[i];
+        card.innerHTML='<h2 class="q"></h2><div class="opts"></div><div class="foot"><span class="counter"></span><div class="nav-btns"><button class="btn alt" id="prevBtn">Мурунку суроо</button><button class="btn" id="nextBtn">Кийинки суроо</button></div></div>';
+        card.querySelector('.q').textContent=(i+1)+'. '+q.q;
+        card.querySelector('.counter').textContent=(i+1)+' / '+Q.length;
+        var box=card.querySelector('.opts');
+        q.o.forEach(function(t,k){
+            var item=document.createElement('div');
+            item.className='opt';
+            item.innerHTML='<b>'+L[k]+'</b><span></span>';
+            item.lastChild.textContent=t;
+            box.appendChild(item);
+        });
+        var prevBtn=document.getElementById('prevBtn');
+        var nextBtn=document.getElementById('nextBtn');
+        prevBtn.disabled=(i===0);
+        nextBtn.disabled=(i===Q.length-1);
+        prevBtn.onclick=function(){if(i>0){i--;show();}};
+        nextBtn.onclick=function(){if(i<Q.length-1){i++;show();}};
     }
     show();
     // Stars + atom
